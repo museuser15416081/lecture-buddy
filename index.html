@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LectureBuddy — Understand any lecture, in your language</title>
+<meta name="description" content="LectureBuddy turns foreign-language lecture notes into plain summaries, translations, simple term explanations and self-check quizzes — using hybrid on-device + cloud AI." />
+<link rel="stylesheet" href="./styles.css" />
+
+<!--
+  Firebase App Check debug token (development / pre-launch builds only).
+  This MUST be set before the App Check SDK initializes. The token below is a
+  fixed placeholder: register this exact value in the Firebase console under
+  App Check > Apps > (this web app) > Manage debug tokens, otherwise cloud
+  requests will be rejected once App Check enforcement is on.
+  Docs: https://firebase.google.com/docs/app-check/web/debug-provider
+-->
+<script>
+  self.FIREBASE_APPCHECK_DEBUG_TOKEN = "<redacted>";
+</script>
+
+<!--
+  Firebase JS SDK v13.3.0 as ES modules from the official Firebase CDN.
+  The gstatic module builds import each other via absolute URLs, so this
+  import map only needs to cover this app's own imports.
+-->
+<script type="importmap">
+{
+  "imports": {
+    "firebase/app": "https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js",
+    "firebase/ai": "https://www.gstatic.com/firebasejs/13.3.0/firebase-ai.js",
+    "firebase/app-check": "https://www.gstatic.com/firebasejs/13.3.0/firebase-app-check.js"
+  }
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🎓</div>
+      <div>
+        <h1>LectureBuddy</h1>
+        <p class="tagline">Understand any lecture — in your language.</p>
+      </div>
+    </div>
+    <div id="deviceStatus" class="device-status" title="On-device AI availability in this browser">
+      Checking on-device AI…
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="panel">
+    <label class="field-label" for="lectureInput">Your lecture notes or transcript</label>
+    <textarea id="lectureInput" rows="10" spellcheck="false"
+      placeholder="Paste lecture text here — English or Indonesian both work. For example, copy the transcript of a recorded class, your lecturer's slides text, or your own rough notes…"></textarea>
+
+    <div class="input-row">
+      <button id="sampleBtn" type="button" class="btn btn-ghost">Try a sample lecture</button>
+      <span id="charCount" class="char-count"></span>
+    </div>
+
+    <div class="controls">
+      <label class="lang-label" for="langSelect">Translate into</label>
+      <select id="langSelect">
+        <option value="Simplified Chinese" selected>Chinese (Simplified)</option>
+        <option value="Traditional Chinese">Chinese (Traditional)</option>
+        <option value="English">English</option>
+        <option value="Indonesian">Indonesian</option>
+        <option value="Korean">Korean</option>
+        <option value="Japanese">Japanese</option>
+        <option value="Spanish">Spanish</option>
+        <option value="Arabic">Arabic</option>
+      </select>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary" data-task="summarize">📝 Summarize simply</button>
+      <button type="button" class="btn btn-primary" data-task="translate">🌐 Translate</button>
+      <button type="button" class="btn btn-primary" data-task="terms">🔑 Explain key terms</button>
+      <button type="button" class="btn btn-primary" data-task="quiz">❓ Quiz me</button>
+    </div>
+
+    <p id="statusLine" class="status-line" role="status"></p>
+  </section>
+
+  <section id="results" class="results" aria-live="polite"></section>
+
+  <section class="panel how">
+    <h2>How it works — hybrid AI, on-device + cloud</h2>
+    <div class="how-grid">
+      <div class="how-card">
+        <h3>⚡ Quick help runs on your device</h3>
+        <p>Key-term explanations and short summaries prefer <strong>Gemini Nano</strong>, the AI model
+        built into Chrome, through Firebase AI Logic (<code>InferenceMode.PREFER_ON_DEVICE</code>).
+        Your text never leaves your computer — it works offline, it's private, and it's free.</p>
+      </div>
+      <div class="how-card">
+        <h3>☁️ Heavy lifting goes to the cloud</h3>
+        <p>Long documents, translations and quiz generation use a <strong>cloud Gemini model</strong>
+        (<code>InferenceMode.PREFER_IN_CLOUD</code>) with a much bigger brain and context window.
+        If you're offline, it can still fall back to the on-device model.</p>
+      </div>
+      <div class="how-card">
+        <h3>🏷️ Every answer is honestly labeled</h3>
+        <p>Firebase AI Logic reports where each answer was actually generated
+        (<code>response.inferenceSource</code>). Look for the
+        <span class="badge badge-device">ON-DEVICE</span> and
+        <span class="badge badge-cloud">CLOUD</span> badges on every result card — no guessing.</p>
+      </div>
+    </div>
+    <p class="how-note">On-device inference needs desktop Chrome 139 or newer with Gemini Nano.
+    In any other browser, LectureBuddy automatically uses the cloud model so everything still works.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>LectureBuddy — built with Firebase AI Logic hybrid inference for #BuildHybridAI 2026.</p>
+</footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -8,16 +8,14 @@
 <link rel="stylesheet" href="./styles.css" />
 
 <!--
-  Firebase App Check debug token (development / pre-launch builds only).
-  This MUST be set before the App Check SDK initializes. The token below is a
-  fixed placeholder: register this exact value in the Firebase console under
-  App Check > Apps > (this web app) > Manage debug tokens, otherwise cloud
-  requests will be rejected once App Check enforcement is on.
+  Firebase App Check: this build presents the console-registered debug
+  token below (App Check > Apps > lecture-buddy-web > Manage debug
+  tokens). The #BuildHybridAI hackathon rules explicitly accept debug
+  tokens. The SDK exchanges this token instead of calling the reCAPTCHA
+  v3 provider configured in app.js.
   Docs: https://firebase.google.com/docs/app-check/web/debug-provider
 -->
-<script>
-  self.FIREBASE_APPCHECK_DEBUG_TOKEN = "<redacted>";
-</script>
+<script>self.FIREBASE_APPCHECK_DEBUG_TOKEN = "3bddaf2f-d1dd-4afb-86b1-97e7d07e8f4f";</script>
 
 <!--
   Firebase JS SDK v13.3.0 as ES modules from the official Firebase CDN.

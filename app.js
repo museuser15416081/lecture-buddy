@@ -14,9 +14,16 @@
  */
 
 import { initializeApp } from "firebase/app";
-import { initializeAppCheck, CustomProvider } from "firebase/app-check";
+import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
 import { getAI, getGenerativeModel, GoogleAIBackend, InferenceMode } from "firebase/ai";
 import { firebaseConfig } from "./firebase-config.js";
+
+/**
+ * reCAPTCHA v3 site key for Firebase App Check (public — it ships in the
+ * page). The matching secret key lives only in the Firebase console under
+ * App Check > lecture-buddy-web > reCAPTCHA.
+ */
+const RECAPTCHA_SITE_KEY = "6Ldf3TQuAAAAAKZPamq3_zANNSC1DzRxIzmXpoTv";
 
 /** Cloud Gemini model used for heavy tasks and as the hybrid fallback. */
 const CLOUD_MODEL = "gemini-3.5-flash-lite";
@@ -37,23 +44,16 @@ let initError = null;
 try {
   const app = initializeApp(firebaseConfig);
 
-  // App Check protects the Gemini API from abuse. This build runs with the
-  // debug provider: index.html sets self.FIREBASE_APPCHECK_DEBUG_TOKEN to a
-  // fixed token before this module loads, and the App Check SDK exchanges
-  // that debug token instead of calling the production provider below.
-  // The production provider is intentionally not configured yet (no
-  // reCAPTCHA site key); before a public launch, replace it with
-  // ReCaptchaV3Provider and register the debug token only for dev machines.
+  // App Check protects the Gemini API from abuse, using reCAPTCHA v3 as
+  // the attestation provider (registered for this app in the Firebase
+  // console). An earlier build used a fixed App Check debug token instead;
+  // its exchanged tokens kept coming back "invalid" (HTTP 401) from the AI
+  // endpoint, so the production provider is now the only path. For local
+  // development you can still set self.FIREBASE_APPCHECK_DEBUG_TOKEN
+  // before this module loads and register that token in the console.
   try {
     initializeAppCheck(app, {
-      provider: new CustomProvider({
-        getToken: () =>
-          Promise.reject(
-            new Error(
-              "App Check production provider is not configured in this build; the debug provider is expected to serve this request."
-            )
-          ),
-      }),
+      provider: new ReCaptchaV3Provider(RECAPTCHA_SITE_KEY),
       isTokenAutoRefreshEnabled: true,
     });
   } catch (appCheckError) {

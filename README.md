@@ -26,15 +26,15 @@ The on-device model is initialized from the button click (`model.initializeDevic
 
 - Static web app — plain HTML/CSS/JS ES modules, no build step
 - Firebase AI Logic (`firebase/ai`) with `GoogleAIBackend` (Gemini Developer API, free tier)
-- Firebase App Check initialized in the app (debug provider in this pre-launch build; reCAPTCHA v3 is the documented pre-launch swap)
+- Firebase App Check initialized in the app — this hackathon build presents a console-registered debug token (explicitly accepted by the #BuildHybridAI rules); a reCAPTCHA v3 provider is also configured in `app.js` for production use
 - Cloud model: `gemini-3.5-flash-lite`; on-device: Gemini Nano via Chrome 139+
 
 ## Run it yourself
 
 1. Create a Firebase project, register a web app, and enable **AI Logic** with the **Gemini Developer API** provider (free).
 2. Put your web app's config in `firebase-config.js` (see the shipped file for the shape).
-3. Serve the repository root statically (e.g. `npx serve .`) and open `index.html`.
-4. For App Check in development, register the debug token from `app/index.html` under Firebase console → App Check → your web app → *Manage debug tokens*.
+3. Serve the repository root statically (e.g. `npx serve .`) and open it.
+4. For App Check, register the debug token from `index.html` under Firebase console → App Check → your web app → *Manage debug tokens*.
 
 ## Project layout
 
